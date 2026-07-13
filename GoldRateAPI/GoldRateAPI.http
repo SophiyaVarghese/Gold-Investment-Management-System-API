@@ -1,0 +1,6 @@
+@GoldRateAPI_HostAddress = http://localhost:5087
+
+GET {{GoldRateAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
