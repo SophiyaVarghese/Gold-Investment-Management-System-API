@@ -1,13 +1,13 @@
 
 # Gold Investment Management System API
 
-![ASP.NET Core](https://img.shields.io/badge/ASP.NET_Core-Web_API-blue)
+![ASP.NET Core 10](https://img.shields.io/badge/ASP.NET_Core_10-Web_API-blue)
 ![C#](https://img.shields.io/badge/C%23-.NET-purple)
-![Entity Framework Core](https://img.shields.io/badge/EF_Core-Code_First-green)
+![Entity Framework Core 9](https://img.shields.io/badge/EF_Core_9-Code_First-green)
 ![SQL Server](https://img.shields.io/badge/SQL_Server-Express-red)
 ![JWT](https://img.shields.io/badge/JWT-Authentication-orange)
 
-A secure, role-based RESTful Web API built using **ASP.NET Core**, **Entity Framework Core**, and **SQL Server** for managing a **Gold Rate Lock-In Investment Scheme**.
+A secure, role-based RESTful Web API built using **ASP.NET Core 10**, **Entity Framework Core 9**, and **SQL Server** for managing a **Gold Rate Lock-In Investment Scheme**.
 
 This project simulates a real-world gold investment business where customers lock today's gold rate, purchase gold, earn maturity benefits, while Business Development Officers (BDOs) and Business Development Managers (BDMs) automatically receive commissions and performance bonuses.
 
@@ -37,30 +37,32 @@ This project simulates a real-world gold investment business where customers loc
 ```text
 Admin
  │
- │ Sets Today's Gold Rate
- ▼
-Customer
+ ├──► Creates BDM
+ │         │
+ │         └──► Creates BDO
+ │                   │
+ │                   └──► Creates Customer
  │
- │ Purchases Gold
- ▼
-Purchase Created
- │
- ├──────────────┐
- ▼              ▼
-BDO          BDM
-Commission   Commission
- │              │
- └──────┬───────┘
-        ▼
- Wallet Updated
-        │
-        ▼
-Investment Matures
-        │
-   ┌────┴────┐
-   ▼         ▼
-Claim     Reinvest
-Gold
+ └──► Sets Today's Gold Rate
+                     │
+                     ▼
+              Customer Purchases Gold
+                     │
+                     ▼
+             Purchase Created
+              │              │
+              ▼              ▼
+       BDO Commission   BDM Commission
+              │              │
+              └──────┬───────┘
+                     ▼
+              Wallet Updated
+                     │
+                     ▼
+          Investment Matures
+             │           │
+             ▼           ▼
+         Claim Gold   Reinvest
 ```
 
 ---
@@ -69,7 +71,7 @@ Gold
 
 | Category | Technology |
 |----------|------------|
-| Backend | ASP.NET Core Web API |
+| Backend | ASP.NET Core 10 Web API |
 | Language | C# |
 | ORM | Entity Framework Core 9 |
 | Database | SQL Server Express |
@@ -112,7 +114,6 @@ Admin can
 - Create Users
 - Activate Users
 - Deactivate Users
-- Manage Roles
 
 ---
 
@@ -245,24 +246,21 @@ Email notifications are sent for
 # Entity Relationship Overview
 
 ```text
-Users
- │
- ├──────────────► Purchases ─────────────► Commissions
- │                     │                         │
- │                     │                         │
- │                     ▼                         │
- │                GoldRates                      │
- │                                               │
- ├──────────────► WalletTransactions             │
- │                                               │
- ├──────────────► EditRequests                   │
- │                                               │
- ├──────────────► OtpVerifications               │
- │                                               │
- └──────────────► PerformanceBonuses             │
-                                                 │
-                           EarnerUserId ─────────┘
-```
+ Users
+>  │
+>  ├──► Purchases ─────────► Commissions
+>  │        ▲
+>  │        │
+>  │   GoldRates
+>  │
+>  ├──► WalletTransactions
+>  ├──► EditRequests
+>  ├──► OtpVerifications
+>  └──► PerformanceBonuses
+>
+> Commissions
+>      │
+>      └──► EarnerUserId → Users
 
 ---
 
@@ -363,53 +361,26 @@ GoldRateLockIn
 
 ## Prerequisites
 
-- .NET SDK
-- Visual Studio 2022
-- SQL Server Express
+> - .NET 10 SDK
+> - Visual Studio 2022 or later (or Visual Studio Code)
+> - SQL Server Express
+> - Gmail Account with App Password
 
-## Steps
+> ### Setup
+> 1. Clone the repository
+> 2. Copy `appsettings.Example.json` to `appsettings.json`
+> 3. Configure SQL connection string, JWT secret, Gmail SMTP email and App Password.
+> 4. **Note:** Migrations are already included. Run `Update-Database` (PMC) or `dotnet ef database update`.
+> 5. Run `dotnet run`
+> 6. Open `http://localhost:5057/swagger`
 
-1. Clone the repository
-
-```bash
-git clone https://github.com/SophiyaVarghese/Gold-Investment-Management-System-API.git
-```
-
-2. Copy
-
-```
-appsettings.Example.json
-```
-
-to
-
-```
-appsettings.json
-```
-
-3. Update
-
-- SQL Server Connection String
-- JWT Secret Key
-- Gmail SMTP Settings
-
-4. Apply migrations
-
-```bash
-dotnet ef database update
-```
-
-5. Run the application
-
-```bash
-dotnet run
-```
-
-6. Open Swagger
-
-```
-https://localhost:xxxx/swagger
-```
+ ### Default Admin Credentials
+>
+> Email: admin@goldrate.com
+>
+> Password: Admin@123
+>
+> **Security Note:** Sensitive configuration values are intentionally excluded from source control. Configure them locally in `appsettings.json`.
 
 ---
 
